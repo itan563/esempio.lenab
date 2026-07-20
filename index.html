@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Mia Pagina Web</title>
+    <style>
+        /* Variabili per gestire facilmente il cambio tema */
+        :root {
+            --bg-color: #f4f7f6;
+            --text-color: #1a1a1a;
+            --card-bg: #ffffff;
+            --accent-color: #2563eb;
+            --border-color: #e5e7eb;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --text-color: #f3f4f6;
+            --card-bg: #1e1e1e;
+            --accent-color: #3b82f6;
+            --border-color: #374151;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.5rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .theme-btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .intro {
+            margin-bottom: 3rem;
+        }
+
+        .intro p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+
+        .card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--accent-color);
+        }
+
+        footer {
+            margin-top: 4rem;
+            text-align: center;
+            font-size: 0.9rem;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Ciao, sono Itan</h1>
+            <button class="theme-btn" id="themeToggle">Cambia Tema</button>
+        </header>
+
+        <section class="intro">
+            <p>Benvenuto nello spazio digitale dove sperimento idee, scrivo codice pulito e curo il design di interfacce web moderne. Questa è una pagina essenziale ma pronta a crescere.</p>
+        </section>
+
+        <main class="grid">
+            <div class="card">
+                <h3>Progetto Web</h3>
+                <p>Un'applicazione web minimalista per la gestione del tempo e della produttività personale.</p>
+            </div>
+            <div class="card">
+                <h3>UI/UX Design</h3>
+                <p>Ricerca e prototipazione per un'interfaccia mobile dedicata al mondo dei viaggi sostenibili.</p>
+            </div>
+            <div class="card">
+                <h3>Open Source</h3>
+                <p>Una raccolta di micro-librerie CSS pronte all'uso per layout ultra-rapidi.</p>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Alex Rossi. Creato da zero.</p>
+        </footer>
+    </div>
+
+    <script>
+        const toggleBtn = document.getElementById('themeToggle');
+        
+        // Controlla se l'utente ha già una preferenza salvata
+        toggleBtn.addEventListener('click', () => {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            if (currentTheme === 'dark') {
+                document.documentElement.removeAttribute('data-theme');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        });
+    </script>
+</body>
+</html>
